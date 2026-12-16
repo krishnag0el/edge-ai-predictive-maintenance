@@ -240,7 +240,7 @@ All three models were successfully trained and evaluated using recording-wise cr
 
 The following chart compares the performance of all three machine-learning models.
 
-![Model Performance Comparison](results/model_comparison.png)
+![Model Performance Comparison](model_comparison.png)
 
 ### Results Observation
 
@@ -262,7 +262,7 @@ The class order used is:
 
 ### 10.1 Decision Tree Confusion Matrix
 
-![Decision Tree Confusion Matrix](results/decision_tree_confusion_matrix.png)
+![Decision Tree Confusion Matrix](decision_tree_confusion_matrix.png)
 
 Confusion matrix:
 
@@ -282,7 +282,7 @@ Observations:
 
 ### 10.2 Random Forest Confusion Matrix
 
-![Random Forest Confusion Matrix](results/random_forest_confusion_matrix.png)
+![Random Forest Confusion Matrix](random_forest_confusion_matrix.png)
 
 Confusion matrix:
 
@@ -301,7 +301,7 @@ Observations:
 
 ### 10.3 SVM Confusion Matrix
 
-![SVM Confusion Matrix](results/svm_confusion_matrix.png)
+![SVM Confusion Matrix](svm_confusion_matrix.png)
 
 Confusion matrix:
 
