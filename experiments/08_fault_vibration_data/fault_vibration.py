@@ -353,3 +353,24 @@ fault_feature_table.to_csv(
 
 print("\nFeature files saved successfully.")
 print("\nEXP-08 ANALYSIS COMPLETED SUCCESSFULLY")
+# Normal vs Faulty comparison near BPFI
+
+plt.figure(figsize=(10, 4))
+
+plt.plot(normal_frequencies, normal_magnitude, label="Normal")
+plt.plot(fault_frequencies, fault_magnitude, label="Faulty")
+
+plt.axvline(BPFI, color="red", linestyle="--",
+            label=f"BPFI = {BPFI:.2f} Hz")
+
+plt.xlim(BPFI - 10, BPFI + 10)
+
+plt.xlabel("Frequency (Hz)")
+plt.ylabel("Amplitude")
+plt.title("Normal vs Faulty FFT near BPFI")
+
+plt.legend()
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.savefig("bpfi_comparison.png", dpi=300)
+plt.show()
