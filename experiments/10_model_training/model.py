@@ -87,3 +87,55 @@ print("Model comparison results saved!")
 from google.colab import files
 
 files.download("model_comparison_results.csv")
+
+
+import matplotlib.pyplot as plt
+from sklearn.model_selection import LeaveOneGroupOut
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+
+# Store predictions for each model
+logo = LeaveOneGroupOut()
+confusion_matrices = {}
+
+for name, model in models.items():
+    actual, predicted = [], []
+
+    for train_idx, test_idx in logo.split(X, y, groups):
+        model.fit(X.iloc[train_idx], y.iloc[train_idx])
+        predictions = model.predict(X.iloc[test_idx])
+
+        actual.extend(y.iloc[test_idx].tolist())
+        predicted.extend(predictions.tolist())
+
+    confusion_matrices[name] = confusion_matrix(actual, predicted)
+
+# Generate confusion matrix plots
+for name, cm in confusion_matrices.items():
+    display = ConfusionMatrixDisplay(
+        confusion_matrix=cm,
+        display_labels=["Normal", "Inner_Race_Fault"]
+    )
+
+    display.plot(cmap="Blues", values_format="d")
+    plt.title(f"{name} - Confusion Matrix")
+    plt.tight_layout()
+    plt.savefig(
+        f"{name.lower().replace(' ', '_')}_confusion_matrix.png",
+        dpi=300
+    )
+    plt.show()
+
+# Model comparison chart
+plot_df = results_df.set_index("Model")[
+    ["Accuracy", "Precision", "Recall", "F1_Score"]
+]
+
+plot_df.plot(kind="bar", figsize=(10, 6))
+plt.title("Machine Learning Model Performance Comparison")
+plt.ylabel("Score")
+plt.ylim(0, 1.05)
+plt.xticks(rotation=0)
+plt.legend(loc="lower right")
+plt.tight_layout()
+plt.savefig("model_comparison.png", dpi=300)
+plt.show()
