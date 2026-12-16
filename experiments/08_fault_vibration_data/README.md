@@ -1,5 +1,6 @@
 # EXP-08: Fault Vibration Data Analysis and Feature Extraction
 
+
 ## Objective
 
 Analyse a known faulty bearing vibration signal and compare it with the normal bearing baseline from EXP-07.
