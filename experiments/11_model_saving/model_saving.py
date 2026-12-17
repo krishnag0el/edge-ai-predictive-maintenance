@@ -87,3 +87,22 @@ print("Actual condition:", labels[y.iloc[0]])
 probability = loaded_model.predict_proba(sample)
 
 print("Prediction probabilities:", probability)
+
+
+# Select one sample from each class
+normal_sample = X[y == 0].iloc[[0]]
+fault_sample = X[y == 1].iloc[[0]]
+
+samples = [
+    ("Normal sample", normal_sample),
+    ("Fault sample", fault_sample)
+]
+
+for name, sample in samples:
+    prediction = loaded_model.predict(sample)[0]
+    probability = loaded_model.predict_proba(sample)[0]
+
+    print("\n", name)
+    print("Predicted:", labels[prediction])
+    print("Normal probability:", round(probability[0], 4))
+    print("Fault probability:", round(probability[1], 4))
