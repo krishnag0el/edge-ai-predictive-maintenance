@@ -60,3 +60,30 @@ print("Model training and saving completed!")
 print("Training samples:", len(X))
 print("Saved model: results/bearing_fault_model.joblib")
 print("Saved metadata: results/model_metadata.json")
+
+
+import joblib
+import pandas as pd
+
+# Load saved model
+loaded_model = joblib.load(
+    "results/bearing_fault_model.joblib"
+)
+
+# Test with a sample from the dataset
+sample = X.iloc[[0]]
+
+prediction = loaded_model.predict(sample)
+
+labels = {
+    0: "Normal",
+    1: "Inner_Race_Fault"
+}
+
+print("Predicted condition:", labels[prediction[0]])
+print("Actual condition:", labels[y.iloc[0]])
+
+# Check prediction probability
+probability = loaded_model.predict_proba(sample)
+
+print("Prediction probabilities:", probability)
