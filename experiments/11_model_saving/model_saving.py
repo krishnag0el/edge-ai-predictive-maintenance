@@ -1,0 +1,62 @@
+
+import pandas as pd
+import joblib
+import json
+import os
+
+from sklearn.ensemble import RandomForestClassifier
+
+# Load EXP-09 dataset
+df = pd.read_csv("bearing_feature_dataset.csv")
+
+# Input features and target
+feature_columns = [
+    "Mean",
+    "Standard_Deviation",
+    "RMS",
+    "Peak_Amplitude",
+    "Peak_to_Peak",
+    "Crest_Factor",
+    "Kurtosis"
+]
+
+X = df[feature_columns]
+y = df["Label"]
+
+# Train final model using all available recordings
+model = RandomForestClassifier(
+    n_estimators=100,
+    random_state=42,
+    class_weight="balanced"
+)
+
+model.fit(X, y)
+
+# Create output directory
+os.makedirs("results", exist_ok=True)
+
+# Save trained model
+joblib.dump(model, "results/bearing_fault_model.joblib")
+
+# Save model metadata
+metadata = {
+    "model_name": "Random Forest",
+    "algorithm": "RandomForestClassifier",
+    "n_estimators": 100,
+    "random_state": 42,
+    "classes": {
+        "0": "Normal",
+        "1": "Inner_Race_Fault"
+    },
+    "features": feature_columns,
+    "training_samples": len(X),
+    "dataset": "CWRU Bearing Dataset"
+}
+
+with open("results/model_metadata.json", "w") as file:
+    json.dump(metadata, file, indent=4)
+
+print("Model training and saving completed!")
+print("Training samples:", len(X))
+print("Saved model: results/bearing_fault_model.joblib")
+print("Saved metadata: results/model_metadata.json")
